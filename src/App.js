@@ -1,23 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Sidebar from './components/Sidebar';
+import TopNavbar from './components/TopNavbar';
+import MainContent from './components/MainContent';
+import RightSidebar from './components/RightSidebar';
 
 function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex flex-col lg:flex-row max-w-[1440px] mx-auto relative">
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <div className="flex-1 flex flex-col transition-all duration-300">
+        <TopNavbar onMenuClick={() => setSidebarOpen(true)} />
+        <div className="flex flex-col xl:flex-row flex-1 gap-2">
+          <MainContent />
+          <div className="hidden xl:block transition-all duration-300">
+            <RightSidebar />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
